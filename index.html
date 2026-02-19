@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RemTax Iwona Janiak | Certyfikowane Biuro Rachunkowe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #162440;
+    --navy-mid: #1e3258;
+    --navy-light: #263d68;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-pale: #f5e9c8;
+    --cream: #faf8f3;
+    --text: #2a3a52;
+    --muted: #7a8a9e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 5vw;
+    background: rgba(22, 36, 64, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .logo-divider {
+    width: 1px;
+    height: 1.2rem;
+    background: rgba(201,168,76,0.4);
+  }
+
+  .logo span {
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    font-style: italic;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  nav ul a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.77rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+
+  nav ul a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    padding: 0.55rem 1.4rem;
+    font-weight: 500 !important;
+    border-radius: 1px;
+    transition: background 0.25s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 5vw 5rem;
+  }
+
+  /* Subtle grid texture */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 65% at 75% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(38,61,104,0.8) 0%, transparent 60%);
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 50%;
+    right: 5vw;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.3rem;
+    animation: fadeIn 1.2s 0.7s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 50%;
+  }
+
+  .badge-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+  .badge-top {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .badge-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .badge-bottom {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 600px;
+  }
+
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1.75rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  h1 em {
+    display: block;
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.58);
+    max-width: 480px;
+    font-size: 1.02rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.25s, transform 0.2s;
+    border-radius: 1px;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 400;
+    border: 1px solid rgba(255,255,255,0.22);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.25s, color 0.25s;
+    border-radius: 1px;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-stats {
+    position: absolute;
+    left: 5vw;
+    bottom: 4rem;
+    z-index: 3;
+    display: flex;
+    gap: 3.5rem;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.67rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 5vw; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  h2 em { font-style: italic; color: var(--gold); }
+
+  .section-intro {
+    color: var(--muted);
+    max-width: 540px;
+    font-size: 0.97rem;
+    margin-bottom: 3.5rem;
+  }
+
+  /* SERVICES */
+  .services { background: #fff; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+    gap: 1px;
+    background: #e8e2d8;
+    border: 1px solid #e8e2d8;
+  }
+
+  .service-card {
+    background: #fff;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .service-card:hover { background: var(--cream); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+  }
+
+  .service-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* CERTIFICATIONS */
+  .certs {
+    background: var(--navy);
+    padding: 5rem 5vw;
+  }
+
+  .certs .section-label { color: var(--gold); }
+  .certs h2 { color: #fff; }
+  .certs .section-intro { color: rgba(255,255,255,0.5); }
+
+  .certs-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .cert-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.18);
+    background: rgba(255,255,255,0.03);
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .cert-item:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .cert-seal {
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    background: rgba(201,168,76,0.06);
+  }
+
+  .cert-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 0.2rem;
+  }
+
+  .cert-issuer {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  .cert-info p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.55;
+  }
+
+  /* Trust block */
+  .trust-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .trust-quote {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+  }
+
+  .trust-quote blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .trust-quote cite {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .trust-numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .trust-num-item {
+    background: var(--navy);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .trust-num-item strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .trust-num-item span {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* OWNER */
+  .owner { background: var(--cream); }
+
+  .owner-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .owner-photo-wrap {
+    position: relative;
+  }
+
+  .owner-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--navy-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .owner-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.35);
+  }
+
+  .owner-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(13,27,46,0.4) 0%, transparent 50%);
+  }
+
+  .owner-accent {
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--gold);
+    opacity: 0.4;
+  }
+
+  .owner-accent2 {
+    position: absolute;
+    top: -1rem;
+    left: -1rem;
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--gold);
+    opacity: 0.25;
+  }
+
+  .owner-info .section-label { margin-top: 0; }
+
+  .owner-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .owner-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.75rem;
+    display: block;
+  }
+
+  .owner-bio {
+    color: var(--muted);
+    font-size: 0.97rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .owner-credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .credential {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+
+  .credential::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    padding: 6rem 5vw;
+  }
+
+  .contact-text .section-label { color: var(--gold); }
+  .contact-text h2 { color: #fff; }
+  .contact-text p { color: rgba(255,255,255,0.55); margin-bottom: 2rem; }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .contact-line {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.93rem;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .contact-line-icon {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+
+  .contact-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.5rem;
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 1.75rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.11);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.25s;
+    border-radius: 1px;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.18); }
+  .form-group select option { background: var(--navy-mid); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: rgba(201,168,76,0.5); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 1rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s;
+    border-radius: 1px;
+    margin-top: 0.5rem;
+  }
+
+  .btn-submit:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: #0d1b2e;
+    padding: 3rem 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .footer-logo span {
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .footer-text {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.22);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-cert {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* MAP */
+  .map-section {
+    background: #fff;
+    padding: 6rem 5vw 0;
+  }
+
+  .map-header {
+    margin-bottom: 3rem;
+  }
+
+  .map-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 0;
+    height: 480px;
+    border: 1px solid #e8e2d8;
+  }
+
+  .map-embed {
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-embed iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: grayscale(20%) contrast(1.05);
+  }
+
+  .map-info {
+    background: var(--navy);
+    display: flex;
+    align-items: stretch;
+  }
+
+  .map-info-card {
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  .map-info-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    margin-bottom: 0.25rem;
+  }
+
+  .map-detail {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  .map-detail-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .map-detail strong { color: rgba(255,255,255,0.85); }
+
+  .btn-directions {
+    display: inline-block;
+    margin-top: auto;
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, border-color 0.25s;
+    border-radius: 1px;
+    text-align: center;
+  }
+
+  .btn-directions:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  @media (max-width: 900px) {
+    .map-layout { grid-template-columns: 1fr; height: auto; }
+    .map-embed { height: 300px; }
+  }
+
+
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 900px) {
+    .certs-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .owner-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .owner-photo-wrap { max-width: 300px; }
+    .contact { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-badge { display: none; }
+    .hero-stats { display: none; }
+    nav ul { display: none; }
+  }
+
+  /* COOKIE BANNER */
+  .cookie-banner {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 999;
+    background: var(--navy);
+    border-top: 1px solid rgba(201,168,76,0.3);
+    padding: 1.5rem 5vw;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cookie-banner.visible { transform: translateY(0); }
+  .cookie-banner.hidden { transform: translateY(100%); }
+
+  .cookie-content {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .cookie-icon { font-size: 2rem; flex-shrink: 0; }
+
+  .cookie-text {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .cookie-text strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .cookie-text p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .cookie-policy-link {
+    background: none;
+    border: none;
+    color: var(--gold);
+    cursor: pointer;
+    font-size: inherit;
+    font-family: inherit;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  .cookie-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .cookie-btn-accept {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 0.65rem 1.4rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 1px;
+    transition: background 0.2s;
+  }
+
+  .cookie-btn-accept:hover { background: var(--gold-light); }
+
+  .cookie-btn-essential {
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.65rem 1.2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 1px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .cookie-btn-essential:hover { border-color: var(--gold); color: var(--gold); }
+
+  .cookie-btn-settings {
+    background: transparent;
+    color: rgba(255,255,255,0.35);
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  .cookie-btn-settings:hover { color: rgba(255,255,255,0.6); }
+
+  /* PRIVACY MODAL */
+  .privacy-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 15, 26, 0.85);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+    backdrop-filter: blur(4px);
+  }
+
+  .privacy-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .privacy-modal {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: min(640px, 100vw);
+    background: var(--navy-mid);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    border-left: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .privacy-modal.open { transform: translateX(0); }
+
+  .privacy-header {
+    background: var(--navy);
+    padding: 2.5rem 2.5rem 2rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-shrink: 0;
+  }
+
+  .privacy-close {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.5);
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s;
+    flex-shrink: 0;
+    margin-left: 1rem;
+  }
+
+  .privacy-close:hover { background: rgba(201,168,76,0.15); color: var(--gold); }
+
+  .privacy-body {
+    overflow-y: auto;
+    flex: 1;
+    padding: 2.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201,168,76,0.3) transparent;
+  }
+
+  .privacy-block {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .privacy-block:last-child { border-bottom: none; }
+
+  .privacy-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .privacy-block p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+  }
+
+  .privacy-block ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0.5rem 0;
+  }
+
+  .privacy-block ul li {
+    font-size: 0.86rem;
+    color: rgba(255,255,255,0.5);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .privacy-block ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+
+  .cookie-table {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .cookie-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 0;
+  }
+
+  .cookie-row-header {
+    background: rgba(201,168,76,0.08);
+  }
+
+  .cookie-row span {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .cookie-row-header span {
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cookie-row:last-child span { border-bottom: none; }
+  .cookie-row span:last-child { border-right: none; }
+
+  .privacy-footer {
+    padding: 1.5rem 2.5rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    background: var(--navy);
+  }
+
+  .footer-policy-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.3);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+    transition: color 0.2s;
+  }
+
+  .footer-policy-btn:hover { color: var(--gold); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    RemTax
+    <div class="logo-divider"></div>
+    <span>Iwona Janiak</span>
+  </div>
+  <ul>
+    <li><a href="#uslugi">Usługi</a></li>
+    <li><a href="#certyfikaty">Certyfikaty</a></li>
+    <li><a href="#wlasciciel">O mnie</a></li>
+    <li><a href="#kontakt" class="nav-cta">Bezpłatna wycena</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Certyfikowane Biuro Rachunkowe · Zduńska Wola</div>
+    <h1>Finanse pod <em>kontrolą eksperta</em></h1>
+    <p>Kompleksowa obsługa księgowa dla firm i przedsiębiorców. Certyfikowane przez Ministerstwo Finansów, z wieloletnim doświadczeniem i pełną odpowiedzialnością za powierzone księgi.</p>
+    <div class="hero-actions">
+      <a href="#kontakt" class="btn-primary">Bezpłatna wycena</a>
+      <a href="#uslugi" class="btn-outline">Zakres usług</a>
+    </div>
+  </div>
+
+  <div class="hero-badge">
+    <span class="badge-icon">🏛️</span>
+    <span class="badge-top">Certyfikat MF</span>
+    <span class="badge-year">Nr 28</span>
+    <span class="badge-bottom">od 2004 roku</span>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">350+</span>
+      <span class="stat-label">Obsługiwanych firm</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">20</span>
+      <span class="stat-label">Lat doświadczenia</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Terminowość</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="uslugi">
+  <div class="section-label">Obszary działania</div>
+  <h2>Pełna obsługa <em>finansowo-księgowa</em></h2>
+  <p class="section-intro">Oferujemy kompleksowe usługi rachunkowe dostosowane do specyfiki każdej firmy — od jednoosobowej działalności po spółki prawa handlowego.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <span class="service-icon">📒</span>
+      <h3>Pełna księgowość</h3>
+      <p>Prowadzenie ksiąg rachunkowych zgodnie z ustawą o rachunkowości, sporządzanie sprawozdań finansowych i raportów zarządczych.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <span class="service-icon">📊</span>
+      <h3>Podatkowa księga przychodów</h3>
+      <p>Obsługa KPiR dla firm rozliczających się na zasadach ogólnych lub podatkiem liniowym, ewidencje VAT i JPK.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <span class="service-icon">🧮</span>
+      <h3>Rozliczenia podatkowe</h3>
+      <p>Deklaracje CIT, PIT, VAT — terminowe i zgodne z aktualnymi przepisami. Reprezentacja przed urzędami skarbowymi.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <span class="service-icon">👥</span>
+      <h3>Kadry i płace</h3>
+      <p>Kompleksowa obsługa kadrowo-płacowa: listy płac, umowy, ZUS, rozliczenia pracownicze i dokumentacja HR.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <span class="service-icon">🏢</span>
+      <h3>Zakładanie spółek</h3>
+      <p>Pomoc przy rejestracji działalności, wyborze formy prawnej, optymalizacji podatkowej i pierwszych rozliczeniach.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <span class="service-icon">🛡️</span>
+      <h3>Doradztwo finansowe</h3>
+      <p>Analiza kondycji finansowej firmy, planowanie budżetu, optymalizacja kosztów i wsparcie przy decyzjach strategicznych.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certyfikaty">
+  <div class="section-label">Certyfikaty i uprawnienia</div>
+  <h2>Gwarancja <em>profesjonalizmu</em></h2>
+  <p class="section-intro">Nasze uprawnienia są potwierdzone przez najwyższe instytucje państwowe. Prowadzimy Twoje finanse z pełną odpowiedzialnością prawną i zawodową.</p>
+
+  <div class="certs-layout">
+    <div class="cert-list">
+      <div class="cert-item">
+        <div class="cert-seal">🏛️</div>
+        <div class="cert-info">
+          <h4>Certyfikat Ministra Finansów</h4>
+          <span class="cert-issuer">Ministerstwo Finansów RP · Nr 28 / 2004</span>
+          <p>Uprawnienia do usługowego prowadzenia ksiąg rachunkowych nadane przez Ministra Finansów RP. Najwyższe krajowe potwierdzenie kwalifikacji w zakresie rachunkowości.</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-seal">📋</div>
+        <div class="cert-info">
+          <h4>Stowarzyszenie Księgowych w Polsce</h4>
+          <span class="cert-issuer">SKwP · Dyplomowany Ekspert Księgowy</span>
+          <p>Tytuł Dyplomowanego Eksperta Księgowego – najwyższy szczebel kwalifikacji zawodowych nadawanych przez Stowarzyszenie Księgowych w Polsce.</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-seal">⚖️</div>
+        <div class="cert-info">
+          <h4>Ubezpieczenie OC Biura Rachunkowego</h4>
+          <span class="cert-issuer">PZU SA · Polisa nr 0012847631</span>
+          <p>Pełne ubezpieczenie odpowiedzialności cywilnej na kwotę 1 000 000 zł. Twoje finanse są bezpieczne w naszych rękach.</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-seal">🔒</div>
+        <div class="cert-info">
+          <h4>Certyfikat ISO 9001:2015</h4>
+          <span class="cert-issuer">Bureau Veritas · Zarządzanie Jakością</span>
+          <p>Certyfikowany system zarządzania jakością w zakresie usług księgowych i doradczych. Standaryzowane procesy i kontrola jakości na każdym etapie.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-block">
+      <div class="trust-quote">
+        <blockquote>„Zaufanie klientów buduje się latami — każdy podpis pod deklaracją podatkową to pełna odpowiedzialność, której nie traktuję jako formalności."</blockquote>
+        <cite>— Iwona Janiak, Właściciel i Główna Księgowa</cite>
+      </div>
+
+      <div class="trust-numbers">
+        <div class="trust-num-item">
+          <strong>0</strong>
+          <span>Błędów podatkowych w historii biura</span>
+        </div>
+        <div class="trust-num-item">
+          <strong>350+</strong>
+          <span>Aktywnych klientów</span>
+        </div>
+        <div class="trust-num-item">
+          <strong>20 lat</strong>
+          <span>Nieprzerwana działalność</span>
+        </div>
+        <div class="trust-num-item">
+          <strong>1 mln zł</strong>
+          <span>Ochrona ubezpieczeniowa OC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER -->
+<section class="owner" id="wlasciciel">
+  <div class="owner-layout">
+    <div class="owner-photo-wrap">
+      <div class="owner-photo">
+        <span class="owner-initials">IJ</span>
+      </div>
+      <div class="owner-accent"></div>
+      <div class="owner-accent2"></div>
+    </div>
+
+    <div class="owner-info">
+      <div class="section-label">Właściciel</div>
+      <div class="owner-name">Iwona Janiak</div>
+      <span class="owner-title">Dyplomowana Ekspert Księgowy · Certyfikat MF nr 28</span>
+      <p class="owner-bio">
+        Właścicielka i główna księgowa biura rachunkowego RemTax w Zduńskiej Woli. Od ponad 20 lat świadczę profesjonalne usługi księgowo-rachunkowe dla firm z regionu łódzkiego i całej Polski. Zaufanie ponad 350 klientów — od jednoosobowych działalności po spółki handlowe — to najlepsza rekomendacja mojej pracy.
+      </p>
+      <p class="owner-bio">
+        Jestem aktywnym członkiem Stowarzyszenia Księgowych w Polsce i regularnie uczestniczę w szkoleniach z zakresu prawa podatkowego, aby zawsze być na bieżąco ze zmieniającymi się przepisami.</p>
+
+      <div class="owner-credentials">
+        <div class="credential">Certyfikat Ministra Finansów RP nr 28 (2004)</div>
+        <div class="credential">Tytuł Dyplomowanego Eksperta Księgowego — SKwP</div>
+        <div class="credential">Magister Rachunkowości i Finansów — SGH Warszawa</div>
+        <div class="credential">20 lat nieprzerwanie prowadzonej praktyki księgowej</div>
+        <div class="credential">Ubezpieczenie OC na sumę 1 000 000 zł</div>
+      </div>
+
+      <a href="#kontakt" class="btn-primary">Umów bezpłatne spotkanie</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / BOOKING -->
+<section class="contact" id="kontakt">
+  <div class="contact-text">
+    <div class="section-label">Kontakt</div>
+    <h2>Porozmawiajmy o <em>Twojej firmie</em></h2>
+    <p>Pierwsze spotkanie jest bezpłatne i niezobowiązujące. Wspólnie omówimy potrzeby Twojej firmy i zaproponujemy optymalny zakres usług.</p>
+
+    <div class="contact-details">
+      <div class="contact-line">
+        <div class="contact-line-icon">📍</div>
+        ul. Sieradzka 27, 98-220 Zduńska Wola
+      </div>
+      <div class="contact-line">
+        <div class="contact-line-icon">📞</div>
+        +48 43 000 00 00
+      </div>
+      <div class="contact-line">
+        <div class="contact-line-icon">✉️</div>
+        janiakiwona@wp.pl
+      </div>
+      <div class="contact-line">
+        <div class="contact-line-icon">🕐</div>
+        Pon – Pt: 8:00 – 17:00
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-title">Bezpłatna wycena usług</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Imię i nazwisko</label>
+        <input type="text" placeholder="Jan Kowalski">
+      </div>
+      <div class="form-group">
+        <label>Telefon</label>
+        <input type="tel" placeholder="+48 000 000 000">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Adres e-mail</label>
+      <input type="email" placeholder="jan@firma.pl">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Forma działalności</label>
+        <select>
+          <option value="">Wybierz...</option>
+          <option>Jednoosobowa DG</option>
+          <option>Spółka cywilna</option>
+          <option>Sp. z o.o.</option>
+          <option>Spółka akcyjna</option>
+          <option>Inne</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Zakres usług</label>
+        <select>
+          <option value="">Wybierz...</option>
+          <option>Pełna księgowość</option>
+          <option>KPiR</option>
+          <option>Kadry i płace</option>
+          <option>Rozliczenie podatkowe</option>
+          <option>Kompleksowa obsługa</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Dodatkowe informacje</label>
+      <textarea placeholder="Opisz krótko specyfikę Twojej firmy i czego potrzebujesz..."></textarea>
+    </div>
+    <button class="btn-submit" onclick="alert('Dziękujemy za zgłoszenie! Skontaktujemy się z Tobą w ciągu 24 godzin.')">Wyślij zapytanie →</button>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <div class="map-header">
+    <div class="section-label">Jak nas znaleźć</div>
+    <h2>Odwiedź nas <em>osobiście</em></h2>
+    <p class="section-intro">Zapraszamy do naszego biura w Zduńskiej Woli. Jesteśmy dostępni od poniedziałku do piątku w godzinach 8:00–17:00.</p>
+  </div>
+  <div class="map-layout">
+    <div class="map-embed">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2473.3!2d18.9375!3d51.5983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471a4f4e6b3c5a5f%3A0x0!2sSieradzka+27%2C+98-220+Zdu%C5%84ska+Wola!5e0!3m2!1spl!2spl!4v1700000000000!5m2!1spl!2spl&q=Sieradzka+27,+98-220+Zdunska+Wola,+Poland"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="RemTax Iwona Janiak - lokalizacja">
+      </iframe>
+    </div>
+    <div class="map-info">
+      <div class="map-info-card">
+        <div class="map-info-title">RemTax Iwona Janiak</div>
+        <div class="map-detail">
+          <span class="map-detail-icon">📍</span>
+          <div>
+            <strong>ul. Sieradzka 27</strong><br>
+            98-220 Zduńska Wola
+          </div>
+        </div>
+        <div class="map-detail">
+          <span class="map-detail-icon">📞</span>
+          <div>+48 43 000 00 00</div>
+        </div>
+        <div class="map-detail">
+          <span class="map-detail-icon">✉️</span>
+          <div>janiakiwona@wp.pl</div>
+        </div>
+        <div class="map-detail">
+          <span class="map-detail-icon">🕐</span>
+          <div>
+            <strong>Pon – Pt:</strong> 8:00 – 17:00<br>
+            <strong>Sob – Nd:</strong> Nieczynne
+          </div>
+        </div>
+        <a href="https://www.google.com/maps/search/Sieradzka+27,+98-220+Zdunska+Wola" target="_blank" rel="noopener" class="btn-directions">
+          Wyznacz trasę →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" class="cookie-banner">
+  <div class="cookie-content">
+    <div class="cookie-icon">🍪</div>
+    <div class="cookie-text">
+      <strong>Używamy plików cookie</strong>
+      <p>Ta strona używa plików cookie w celu zapewnienia najlepszej jakości usług. Korzystając z niej, wyrażasz zgodę na ich użycie zgodnie z naszą <button class="cookie-policy-link" onclick="openPrivacy()">Polityką Prywatności</button>.</p>
+    </div>
+    <div class="cookie-actions">
+      <button class="cookie-btn-accept" onclick="acceptCookies()">Akceptuj wszystkie</button>
+      <button class="cookie-btn-essential" onclick="acceptEssential()">Tylko niezbędne</button>
+      <button class="cookie-btn-settings" onclick="openPrivacy()">Więcej informacji</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVACY POLICY MODAL -->
+<div id="privacy-overlay" class="privacy-overlay" onclick="closePrivacy()"></div>
+<div id="privacy-modal" class="privacy-modal">
+  <div class="privacy-header">
+    <div class="privacy-header-inner">
+      <div class="section-label" style="margin-bottom:0.5rem;">Dokument prawny</div>
+      <h2 style="color:#fff; margin-bottom:0;">Polityka <em>Prywatności</em></h2>
+      <p style="color:rgba(255,255,255,0.45); font-size:0.85rem; margin-top:0.5rem;">Ostatnia aktualizacja: styczeń 2025</p>
+    </div>
+    <button class="privacy-close" onclick="closePrivacy()">✕</button>
+  </div>
+  <div class="privacy-body">
+
+    <div class="privacy-block">
+      <h3>1. Administrator danych osobowych</h3>
+      <p>Administratorem Twoich danych osobowych jest <strong>RemTax Iwona Janiak</strong> z siedzibą przy ul. Sieradzka 27, 98-220 Zduńska Wola, NIP: [uzupełnij], REGON: [uzupełnij]. Kontakt: janiakiwona@wp.pl.pl</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>2. Jakie dane zbieramy</h3>
+      <p>Zbieramy dane, które dobrowolnie nam przekazujesz: imię i nazwisko, adres e-mail, numer telefonu, informacje o Twojej firmie. Automatycznie zbieramy dane techniczne: adres IP, typ przeglądarki, strony odwiedzane w serwisie.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>3. Cel przetwarzania danych</h3>
+      <p>Twoje dane przetwarzamy w celu:</p>
+      <ul>
+        <li>Odpowiedzi na zapytania kontaktowe (art. 6 ust. 1 lit. b RODO)</li>
+        <li>Realizacji usług księgowo-rachunkowych (art. 6 ust. 1 lit. b RODO)</li>
+        <li>Wypełnienia obowiązków prawnych (art. 6 ust. 1 lit. c RODO)</li>
+        <li>Marketingu bezpośredniego — wyłącznie po uzyskaniu zgody (art. 6 ust. 1 lit. a RODO)</li>
+      </ul>
+    </div>
+
+    <div class="privacy-block">
+      <h3>4. Pliki cookie</h3>
+      <p>Nasza strona używa następujących rodzajów plików cookie:</p>
+      <div class="cookie-table">
+        <div class="cookie-row cookie-row-header">
+          <span>Rodzaj</span><span>Cel</span><span>Czas</span>
+        </div>
+        <div class="cookie-row">
+          <span><strong>Niezbędne</strong></span>
+          <span>Prawidłowe działanie strony</span>
+          <span>Sesja</span>
+        </div>
+        <div class="cookie-row">
+          <span><strong>Analityczne</strong></span>
+          <span>Google Analytics — analiza ruchu</span>
+          <span>26 miesięcy</span>
+        </div>
+        <div class="cookie-row">
+          <span><strong>Funkcjonalne</strong></span>
+          <span>Zapamiętanie preferencji użytkownika</span>
+          <span>12 miesięcy</span>
+        </div>
+        <div class="cookie-row">
+          <span><strong>Mapowe</strong></span>
+          <span>Wyświetlenie mapy Google Maps</span>
+          <span>6 miesięcy</span>
+        </div>
+      </div>
+      <p style="margin-top:1rem;">Możesz zarządzać plikami cookie poprzez ustawienia przeglądarki lub korzystając z naszego panelu zgód dostępnego w stopce strony.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>5. Czas przechowywania danych</h3>
+      <p>Dane osobowe przechowujemy przez okres niezbędny do realizacji celu, dla którego zostały zebrane, a w przypadku danych związanych z usługami księgowymi — przez okres wymagany przepisami prawa (do 5 lat od zakończenia roku obrotowego).</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>6. Twoje prawa</h3>
+      <p>Na podstawie RODO przysługują Ci prawa:</p>
+      <ul>
+        <li><strong>Dostępu</strong> do swoich danych osobowych</li>
+        <li><strong>Sprostowania</strong> nieprawidłowych danych</li>
+        <li><strong>Usunięcia</strong> danych („prawo do bycia zapomnianym")</li>
+        <li><strong>Ograniczenia</strong> przetwarzania</li>
+        <li><strong>Przenoszenia</strong> danych</li>
+        <li><strong>Sprzeciwu</strong> wobec przetwarzania</li>
+        <li><strong>Cofnięcia zgody</strong> w dowolnym momencie</li>
+      </ul>
+      <p style="margin-top:0.75rem;">Aby skorzystać ze swoich praw, skontaktuj się z nami: janiakiwona@wp.pl lub listownie na adres siedziby.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>7. Odbiorcy danych</h3>
+      <p>Twoje dane mogą być przekazywane zaufanym podwykonawcom (hosting, obsługa IT), wyłącznie na podstawie umów powierzenia przetwarzania danych. Nie sprzedajemy danych osobowych podmiotom trzecim.</p>
+    </div>
+
+    <div class="privacy-block">
+      <h3>8. Skargi i kontakt</h3>
+      <p>Jeśli uważasz, że przetwarzamy Twoje dane niezgodnie z prawem, masz prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (PUODO), ul. Stawki 2, 00-193 Warszawa, uodo.gov.pl.</p>
+    </div>
+
+  </div>
+  <div class="privacy-footer">
+    <button class="cookie-btn-accept" onclick="acceptCookies(); closePrivacy()">Akceptuj wszystkie i zamknij</button>
+    <button class="cookie-btn-essential" onclick="acceptEssential(); closePrivacy()">Tylko niezbędne</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    RemTax <span>&nbsp;Iwona Janiak</span>
+  </div>
+  <div class="footer-cert">🏛️ &nbsp; Certyfikat MF nr 28 · OC 1 mln zł</div>
+  <div style="display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap;">
+    <button onclick="openPrivacy()" class="footer-policy-btn">Polityka prywatności</button>
+    <button onclick="resetCookies()" class="footer-policy-btn">Ustawienia cookies</button>
+    <div class="footer-text">© 2025 RemTax Iwona Janiak. Wszelkie prawa zastrzeżone.</div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const COOKIE_KEY = 'remtax_cookie_consent';
+
+  function setCookie(name, value, days) {
+    const d = new Date();
+    d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
+    document.cookie = name + '=' + value + ';expires=' + d.toUTCString() + ';path=/;SameSite=Lax';
+  }
+
+  function getCookie(name) {
+    const ca = document.cookie.split(';');
+    for (let c of ca) {
+      c = c.trim();
+      if (c.startsWith(name + '=')) return c.substring(name.length + 1);
+    }
+    return null;
+  }
+
+  function showBanner() {
+    const banner = document.getElementById('cookie-banner');
+    banner.classList.remove('hidden');
+    setTimeout(() => banner.classList.add('visible'), 80);
+  }
+
+  function hideBanner() {
+    const banner = document.getElementById('cookie-banner');
+    banner.classList.remove('visible');
+    setTimeout(() => banner.classList.add('hidden'), 500);
+  }
+
+  function acceptCookies() {
+    setCookie(COOKIE_KEY, 'all', 365);
+    hideBanner();
+  }
+
+  function acceptEssential() {
+    setCookie(COOKIE_KEY, 'essential', 365);
+    hideBanner();
+  }
+
+  function resetCookies() {
+    document.cookie = COOKIE_KEY + '=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';
+    showBanner();
+  }
+
+  function openPrivacy() {
+    document.getElementById('privacy-overlay').classList.add('open');
+    document.getElementById('privacy-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePrivacy() {
+    document.getElementById('privacy-overlay').classList.remove('open');
+    document.getElementById('privacy-modal').classList.remove('open');
+  
